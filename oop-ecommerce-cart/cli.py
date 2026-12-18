@@ -25,9 +25,21 @@ while True:
     if choice == "1":
 
         sku = input("SKU (P1,P2,P3): ")
-        qty = int(input("Quantity: "))
+        if sku not in products:
+            print("Unknown SKU")
+            continue
 
-        cart.add(products[sku], qty)
+        try:
+            qty = int(input("Quantity: "))
+        except ValueError:
+            print("Enter a whole number for quantity")
+            continue
+
+        try:
+            cart.add(products[sku], qty)
+        except ValueError as error:
+            print(error)
+            continue
 
         print("Added to cart")
 
